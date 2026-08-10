@@ -12914,42 +12914,162 @@ svg {
   line-height: 1.72;
 }
 
-/* Leonardo */
+/* Archaic Words */
+
+/* =========================================================
+   Archaic Words Dictionary
+   ========================================================= */
+
+.archaic-words-page,
+.archaic-words-page * {
+  box-sizing: border-box;
+}
 
 .archaic-words-page {
   width: 100%;
   max-width: 1000px;
   margin: 0 auto;
   padding: 40px 20px;
-  box-sizing: border-box;
+
+  color: var(--text-primary);
+  font-family: var(--font-body);
 }
+
+/* =========================================================
+   Search
+   ========================================================= */
+
+.archaic-words-search-wrapper {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.archaic-words-search-input {
+  width: 100%;
+  min-height: 58px;
+
+  padding: 0 120px 0 18px;
+
+  appearance: none;
+  outline: none;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+
+  background: var(--surface);
+  color: var(--text-primary);
+
+  box-shadow: var(--shadow-small);
+
+  font-family: var(--font-body);
+  font-size: 16px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.archaic-words-search-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.archaic-words-search-input:hover {
+  border-color: var(--border-strong);
+}
+
+.archaic-words-search-input:focus {
+  border-color: var(--accent);
+
+  box-shadow:
+    var(--shadow-small),
+    0 0 0 3px var(--accent-soft);
+}
+
+.archaic-words-search-input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.archaic-words-search-count {
+  position: absolute;
+  right: 18px;
+
+  color: var(--text-tertiary);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Table Wrapper
+   ========================================================= */
+
+.archaic-words-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+
+  background: var(--surface);
+  box-shadow: var(--shadow-small);
+}
+
+/* =========================================================
+   Table
+   ========================================================= */
 
 .archaic-words-table {
   width: 100%;
+
   border-collapse: collapse;
-  background: #ffffff;
-  border: 1px solid var(--border);
+  border-spacing: 0;
+
+  background: var(--surface);
 }
 
+/* =========================================================
+   Table Head
+   ========================================================= */
+
 .archaic-words-table-head {
-  background: #1f2937;
+  background: var(--accent);
 }
 
 .archaic-words-table-head-row {
-  border: 1px solid var(--border);
+  background: var(--accent);
 }
 
 .archaic-words-table-heading {
-  padding: 14px 16px;
-  text-align: left;
-  font-size: 15px;
+  padding: 15px 16px;
+
+  background: var(--accent);
+  color: var(--accent-contrast);
+
+  border-right: 1px solid
+    color-mix(in srgb, var(--accent-contrast) 14%, transparent);
+
+  font-size: 13px;
   font-weight: 700;
-  color: #ffffff;
-  border: 1px solid var(--border);
+  line-height: 1.4;
+
+  letter-spacing: 0.04em;
+
+  text-align: left;
+  text-transform: uppercase;
 }
 
 .archaic-words-table-heading:first-child {
   width: 70px;
+
   text-align: center;
 }
 
@@ -12961,73 +13081,148 @@ svg {
   border-right: none;
 }
 
+/* =========================================================
+   Table Body
+   ========================================================= */
+
 .archaic-words-table-body {
-  background: var(--background);
+  background: var(--surface);
 }
 
 .archaic-words-table-row {
-  border: 1px solid var(--border);
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
+  background: var(--surface);
+
+  border-bottom: 1px solid var(--border);
+
+  transition: background-color 0.16s ease;
 }
 
 .archaic-words-table-row:nth-child(even) {
-  background: var(--background);
+  background: var(--surface-secondary);
 }
 
 .archaic-words-table-row:hover {
-  background: var(--background);
+  background: var(--surface-hover);
 }
 
 .archaic-words-table-row:last-child {
   border-bottom: none;
 }
 
+/* =========================================================
+   Table Cells
+   ========================================================= */
+
 .archaic-words-table-cell {
-  padding: 13px 16px;
+  padding: 14px 16px;
+
+  color: var(--text-primary);
+
+  border-right: 1px solid var(--border);
+
   font-size: 15px;
   line-height: 1.6;
-  color: var(--foreground-color);
+
   vertical-align: top;
-  border: 1px solid var(--border);
 }
 
 .archaic-words-table-cell:first-child {
-  text-align: center;
+  width: 70px;
+
+  color: var(--text-tertiary);
+
+  font-size: 13px;
   font-weight: 600;
-  color: var(--foreground-color);
+
+  text-align: center;
 }
 
 .archaic-words-table-cell:nth-child(2) {
-  font-weight: 600;
-  color: var(--foreground-color);
+  color: var(--text-primary);
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.archaic-words-table-cell:nth-child(3) {
+  color: var(--text-secondary);
 }
 
 .archaic-words-table-cell:last-child {
   border-right: none;
 }
 
+/* =========================================================
+   Empty State
+   ========================================================= */
+
+.archaic-words-empty-row {
+  background: var(--surface);
+}
+
+.archaic-words-empty-cell {
+  padding: 56px 24px;
+
+  color: var(--text-secondary);
+
+  font-size: 15px;
+  line-height: 1.6;
+
+  text-align: center;
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
 .archaic-words-footer {
   margin-top: 24px;
   padding-top: 18px;
-  /* border: 1px solid var(--border); */
-  text-align: center;
+
+  color: var(--text-secondary);
+
   font-size: 14px;
   line-height: 1.6;
-  color: var(--foreground-color);
+
+  text-align: center;
 }
 
 .archaic-words-footer-title {
+  color: var(--text-primary);
+
   font-weight: 600;
-  color: var(--foreground-color);
 }
 
-/* Responsive */
+/* =========================================================
+   Responsive
+   ========================================================= */
+
 @media (max-width: 768px) {
   .archaic-words-page {
     padding: 24px 12px;
-    overflow-x: auto;
+  }
+
+  .archaic-words-search-wrapper {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .archaic-words-search-input {
+    min-height: 54px;
+    padding: 0 16px;
+  }
+
+  .archaic-words-search-count {
+    position: static;
+
+    padding-left: 4px;
+
+    pointer-events: auto;
+  }
+
+  .archaic-words-table-wrapper {
+    border-radius: var(--radius-medium);
   }
 
   .archaic-words-table {
@@ -13036,15 +13231,332 @@ svg {
 
   .archaic-words-table-heading {
     padding: 12px;
-    font-size: 14px;
+
+    font-size: 13px;
   }
 
   .archaic-words-table-cell {
     padding: 11px 12px;
+
     font-size: 14px;
   }
 
-  .archaic-words-footer {
-    min-width: 650px;
+  .archaic-words-table-cell:nth-child(2) {
+    font-size: 15px;
+  }
+}
+/* =========================================================
+   Leonardo Dictionary
+   ========================================================= */
+
+.leonardo-page,
+.leonardo-page * {
+  box-sizing: border-box;
+}
+
+.leonardo-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 56px 32px 80px;
+
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+.leonardo-container {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.leonardo-header {
+  margin-bottom: 32px;
+}
+
+.leonardo-title {
+  max-width: 900px;
+  margin: 0 0 10px;
+
+  color: var(--text-primary);
+
+  font-family: var(--font-body);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.leonardo-subtitle {
+  max-width: 760px;
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   Search
+   ========================================================= */
+
+.leonardo-search-wrapper {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  margin-bottom: 24px;
+}
+
+.leonardo-search-input {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 120px 0 18px;
+
+  appearance: none;
+  outline: none;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+
+  background: var(--surface);
+  color: var(--text-primary);
+
+  box-shadow: var(--shadow-small);
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1;
+
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.leonardo-search-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.leonardo-search-input:hover {
+  border-color: var(--border-strong);
+}
+
+.leonardo-search-input:focus {
+  border-color: var(--accent);
+  box-shadow:
+    var(--shadow-small),
+    0 0 0 3px var(--accent-soft);
+}
+
+.leonardo-search-input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.leonardo-search-count {
+  position: absolute;
+  right: 18px;
+
+  margin: 0;
+
+  pointer-events: none;
+
+  color: var(--text-tertiary);
+
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Table
+   ========================================================= */
+
+.leonardo-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+
+  background: var(--surface);
+  box-shadow: var(--shadow-small);
+}
+
+.leonardo-table {
+  width: 100%;
+  min-width: 700px;
+
+  border-collapse: collapse;
+  border-spacing: 0;
+
+  background: var(--surface);
+}
+
+.leonardo-table-head {
+  background: var(--accent);
+}
+
+.leonardo-table-header-row {
+  background: var(--accent);
+}
+
+.leonardo-table-heading {
+  padding: 16px 20px;
+
+  border: 0;
+
+  background: var(--accent);
+  color: var(--accent-contrast);
+
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.leonardo-table-heading:first-child {
+  width: 28%;
+}
+
+.leonardo-table-heading:nth-child(2) {
+  width: 30%;
+}
+
+.leonardo-table-heading:last-child {
+  width: 42%;
+}
+
+.leonardo-table-body {
+  background: var(--surface);
+}
+
+.leonardo-table-row {
+  background: var(--surface);
+
+  transition: background-color 150ms ease;
+}
+
+.leonardo-table-row:hover {
+  background: var(--surface-hover);
+}
+
+.leonardo-table-row:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+
+.leonardo-table-cell {
+  padding: 17px 20px;
+
+  color: var(--text-primary);
+
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.leonardo-italian {
+  color: var(--text-primary);
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.leonardo-english {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.leonardo-note {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* =========================================================
+   Empty state
+   ========================================================= */
+
+.leonardo-empty-row {
+  background: var(--surface);
+}
+
+.leonardo-empty-cell {
+  padding: 64px 24px;
+
+  color: var(--text-secondary);
+
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .leonardo-page {
+    padding: 36px 18px 56px;
+  }
+
+  .leonardo-header {
+    margin-bottom: 24px;
+  }
+
+  .leonardo-title {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  .leonardo-subtitle {
+    font-size: 15px;
+  }
+
+  .leonardo-search-wrapper {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .leonardo-search-input {
+    min-height: 54px;
+    padding: 0 16px;
+  }
+
+  .leonardo-search-count {
+    position: static;
+
+    padding-left: 4px;
+
+    pointer-events: auto;
+  }
+
+  .leonardo-table-wrapper {
+    border-radius: var(--radius-medium);
+  }
+
+  .leonardo-table-heading,
+  .leonardo-table-cell {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .leonardo-page {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .leonardo-title {
+    letter-spacing: -0.025em;
   }
 }
