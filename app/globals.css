@@ -12913,3 +12913,138 @@ svg {
   font-size: 0.94rem;
   line-height: 1.72;
 }
+
+/* Leonardo */
+
+.leonardo-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.leonardo-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+}
+
+.leonardo-table-head {
+  background: #1f2937;
+}
+
+.leonardo-table-head-row {
+  border-bottom: 2px solid #111827;
+}
+
+.leonardo-table-heading {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  border-right: 1px solid #374151;
+}
+
+.leonardo-table-heading:first-child {
+  width: 70px;
+  text-align: center;
+}
+
+.leonardo-table-heading:nth-child(2) {
+  width: 220px;
+}
+
+.leonardo-table-heading:last-child {
+  border-right: none;
+}
+
+.leonardo-table-body {
+  background: #ffffff;
+}
+
+.leonardo-table-row {
+  border-bottom: 1px solid #e5e7eb;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.leonardo-table-row:nth-child(even) {
+  background: #f9fafb;
+}
+
+.leonardo-table-row:hover {
+  background: #f3f4f6;
+}
+
+.leonardo-table-row:last-child {
+  border-bottom: none;
+}
+
+.leonardo-table-cell {
+  padding: 13px 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #374151;
+  vertical-align: top;
+  border-right: 1px solid #e5e7eb;
+}
+
+.leonardo-table-cell:first-child {
+  text-align: center;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.leonardo-table-cell:nth-child(2) {
+  font-weight: 600;
+  color: #111827;
+}
+
+.leonardo-table-cell:last-child {
+  border-right: none;
+}
+
+.leonardo-footer {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e7eb;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+.leonardo-footer-title {
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .leonardo-page {
+    padding: 24px 12px;
+    overflow-x: auto;
+  }
+
+  .leonardo-table {
+    min-width: 650px;
+  }
+
+  .leonardo-table-heading {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .leonardo-table-cell {
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+
+  .leonardo-footer {
+    min-width: 650px;
+  }
+}
