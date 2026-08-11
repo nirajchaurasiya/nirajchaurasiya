@@ -319,8 +319,9 @@ export const researchCatalog = [
   },
 
   {
-    title: "Contextual Interpretation of Behavioral Signals",
-    shortTitle: "Contextual Behavioral Signals",
+    title: "Empirical Calibration of Behavioral Evidence Under Uncertainty",
+    shortTitle:
+      "Empirical Calibration of Behavioral Evidence Under Uncertainty",
     slug: "contextual-behavioral-signals",
 
     question:
@@ -777,10 +778,7 @@ export function getResearchBySlug(slug: string) {
 }
 
 export function researchAreaToQuery(area: ResearchArea) {
-  return area
-    .toLowerCase()
-    .replaceAll("&", "and")
-    .replaceAll(/\s+/g, "-");
+  return area.toLowerCase().replaceAll("&", "and").replaceAll(/\s+/g, "-");
 }
 
 export function queryToResearchArea(query: string | null) {
