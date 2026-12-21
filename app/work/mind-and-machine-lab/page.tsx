@@ -48,6 +48,16 @@ export default function MindAndMachineLabPage() {
             How do intelligent systems, artificial or biological, form
             intelligence under uncertainty?
           </p>
+          <a
+            href="https://www.instagram.com/mindmachinelab/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Mind and Machine Lab on Instagram (opens in a new tab)"
+            className={styles.action}
+            style={{ display: "inline-block", marginTop: "0.65rem" }}
+          >
+            Instagram · @mindmachinelab
+          </a>
         </div>
         <figure className={styles.cover}>
           <Image
