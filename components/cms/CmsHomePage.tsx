@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { LabFeature } from "@/app/work/mind-and-machine-lab/LabFeature";
+import { labMission } from "@/app/work/mind-and-machine-lab/LabFeature";
 
 import { ArrowRight, ArrowUpRight, CircleDot } from "lucide-react";
 
@@ -221,7 +221,19 @@ export default function CmsHomePage({
         </section>
       )}
 
-      <LabFeature />
+      <section className="cms-home-section" id="mind-and-machine-lab" aria-labelledby="home-lab-heading">
+        <header className="cms-home-section__header">
+          <div>
+            <span>Research Lab</span>
+            <h2 id="home-lab-heading">Mind &amp; Machine Lab</h2>
+            <p>{labMission}</p>
+          </div>
+          <Link href="/work/mind-and-machine-lab" className="cms-home-section__link">
+            Explore the lab
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </header>
+      </section>
 
       <CollectionSection
         section={findSection(content.sections, "systems")}
