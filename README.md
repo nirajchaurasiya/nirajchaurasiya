@@ -1,13 +1,5 @@
 # Niraj Kumar Chaurasiya
 
-## Mind & Machine Lab
-
-I started Mind & Machine Lab as a home for two questions: how can a machine remember what matters, and how do people remain the authors of their own decisions when AI helps?
-
-- **Project Nira** — I am building a local assistant and exploring how it can find a relevant memory even when I ask about it in different words.
-- **Project Agency** — I am investigating when I can still call a decision mine if AI helped shape the options or suggest a direction.
-
-
 ## Start here
 
 How do intelligent systems, artificial or biological, form intelligence under uncertainty? I approach that question by building systems and testing what the evidence can actually tell me.
@@ -23,7 +15,7 @@ How do intelligent systems, artificial or biological, form intelligence under un
 [![Website](https://img.shields.io/badge/Website-nirajchaurasiya.com-111111?style=flat-square)](https://nirajchaurasiya.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-nirajkchaurasiya-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/nirajkchaurasiya)
 [![YouTube](https://img.shields.io/badge/YouTube-TechXEng-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@TechXEng)
-[![Medium](https://img.shields.io/badge/Medium-@nirajtechx-000000?style=flat-square&logo=medium&logoColor=white)](https://medium.com/@nirajtechx)
+[![Medium](https://img.shields.io/badge/Medium-Niraj%20Builds-000000?style=flat-square&logo=medium&logoColor=white)](https://medium.com/@nirajbuilds)
 [![TechShortsApp](https://img.shields.io/badge/TechShortsApp-Live-1F883D?style=flat-square)](https://techshortsapp.com)
 
 **Mechanical Engineering student · Software builder · Independent researcher**
@@ -41,6 +33,13 @@ I build software platforms, conduct independent research, develop engineering pr
 > **How do we make better decisions when the thing that matters cannot be observed directly?**
 
 ---
+
+## Mind & Machine Lab
+
+I started Mind & Machine Lab as a home for two questions: how can a machine remember what matters, and how do people remain the authors of their own decisions when AI helps?
+
+- **Project Nira** — I am building a local assistant and exploring how it can find a relevant memory even when I ask about it in different words.
+- **Project Agency** — I am investigating when I can still call a decision mine if AI helped shape the options or suggest a direction.
 
 ## Current Systems
 
@@ -190,7 +189,7 @@ A framework for deciding when understanding is sufficient to act under uncertain
 
 ## Research and Writing
 
-[Medium profile](https://medium.com/@nirajtechx)
+[Medium profile](https://medium.com/@nirajbuilds)
 
 Selected work includes:
 
@@ -292,7 +291,7 @@ The projects in this repository ecosystem are early systems, experiments, and in
 
 - Website: [nirajchaurasiya.com](https://nirajchaurasiya.com)
 - LinkedIn: [linkedin.com/in/nirajkchaurasiya](https://linkedin.com/in/nirajkchaurasiya)
-- Medium: [medium.com/@nirajtechx](https://medium.com/@nirajtechx)
+- Medium: [Niraj Builds on Medium](https://medium.com/@nirajbuilds)
 - YouTube: [youtube.com/@TechXEng](https://youtube.com/@TechXEng)
 - TechShortsApp: [techshortsapp.com](https://techshortsapp.com)
 - Documentation: [docs.techshortsapp.com](https://docs.techshortsapp.com)
