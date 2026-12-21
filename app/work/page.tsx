@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import CmsCollectionLanding from "@/components/cms/CmsCollectionLanding";
+import { LabFeature } from "./mind-and-machine-lab/LabFeature";
 
 import { getPublishedContent, getPublishedEntry } from "@/lib/cms/client";
 import { createCmsPageMetadata } from "@/lib/cms/metadata";
@@ -32,6 +33,7 @@ export default async function WorkPage() {
       pageEntry={pageEntry}
       entries={projects}
       itemName="Project"
+      feature={<LabFeature />}
     />
   );
 }
