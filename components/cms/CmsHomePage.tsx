@@ -234,7 +234,7 @@ export default function CmsHomePage({
           </Link>
         </header>
         <div className="cms-home-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 20rem), 1fr))" }}>
-          <Link href="/work/mind-and-machine-lab#project-nira" className="cms-home-card">
+          <Link href="/work/project-nira" className="cms-home-card">
             <header>
               <span>Memory &amp; retrieval</span>
               <ArrowUpRight size={16} aria-hidden="true" />
