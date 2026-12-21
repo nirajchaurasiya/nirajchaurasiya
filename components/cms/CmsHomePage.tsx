@@ -233,6 +233,28 @@ export default function CmsHomePage({
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </header>
+        <div className="cms-home-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 20rem), 1fr))" }}>
+          <Link href="/work/mind-and-machine-lab#project-nira" className="cms-home-card">
+            <header>
+              <span>Memory &amp; retrieval</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </header>
+            <div>
+              <h3>Project Nira</h3>
+              <p>Can an assistant find the right memory when the question uses different words?</p>
+            </div>
+          </Link>
+          <Link href="/work/mind-and-machine-lab#project-agency" className="cms-home-card">
+            <header>
+              <span>Decisions &amp; authorship</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </header>
+            <div>
+              <h3>Project Agency</h3>
+              <p>If AI suggests a path I hadn’t considered and I choose it, what makes the decision mine?</p>
+            </div>
+          </Link>
+        </div>
       </section>
 
       <CollectionSection
