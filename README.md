@@ -1,5 +1,13 @@
 # Niraj Kumar Chaurasiya
 
+## Mind & Machine Lab
+
+I started Mind & Machine Lab as a home for two questions: how can a machine remember what matters, and how do people remain the authors of their own decisions when AI helps?
+
+- **Project Nira** — I am building a local assistant and exploring how it can find a relevant memory even when I ask about it in different words.
+- **Project Agency** — I am investigating when I can still call a decision mine if AI helped shape the options or suggest a direction.
+
+
 ## Start here
 
 How do intelligent systems, artificial or biological, form intelligence under uncertainty? I approach that question by building systems and testing what the evidence can actually tell me.
