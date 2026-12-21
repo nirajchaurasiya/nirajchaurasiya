@@ -1,5 +1,17 @@
 # Niraj Kumar Chaurasiya
 
+## Start here
+
+How do intelligent systems, artificial or biological, form intelligence under uncertainty? I approach that question by building systems and testing what the evidence can actually tell me.
+
+- **[TechShortsApp](https://www.nirajchaurasiya.com/work/techshortsapp)** — I treat watch time, replays, and bookmarks as clues, not proof that someone learned. A replay could mean interest, confusion, or a need to check a detail.
+- **[Building a Human-Like Robotic Hand](https://www.nirajchaurasiya.com/media/robotic-hand-series)** — I started with one finger. In SolidWorks, I used constraints to keep the first link’s pin alignment when dimensions changed.
+- **[TalkUI](https://www.nirajchaurasiya.com/research/talkui-contextual-interface-dialogue)** — I built and tested an interface that explains what is happening while a person uses it. The early study separates feeling informed from demonstrating understanding.
+- **[Air-quality research at ASRI](https://www.nirajchaurasiya.com/research/monitoring-versus-monitoring-and-modeling)** — I compared monitor-only data with data that combines monitoring and modeling.
+
+[Browse the portfolio](https://www.nirajchaurasiya.com/) · [See the project timeline](https://www.nirajchaurasiya.com/timeline)
+
+
 [![Website](https://img.shields.io/badge/Website-nirajchaurasiya.com-111111?style=flat-square)](https://nirajchaurasiya.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-nirajkchaurasiya-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/nirajkchaurasiya)
 [![YouTube](https://img.shields.io/badge/YouTube-TechXEng-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@TechXEng)
