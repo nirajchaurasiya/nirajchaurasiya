@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { LabFeature } from "@/app/work/mind-and-machine-lab/LabFeature";
+
 import { ArrowRight, ArrowUpRight, CircleDot } from "lucide-react";
 
 import { parseCmsContent, readDetailString } from "@/lib/cms/content-data";
@@ -218,6 +220,8 @@ export default function CmsHomePage({
           )}
         </section>
       )}
+
+      <LabFeature />
 
       <CollectionSection
         section={findSection(content.sections, "systems")}
