@@ -74,7 +74,7 @@ export default function MindAndMachineLabPage() {
         <h2 id="lab-projects">Projects in the lab</h2>
         <div className={styles.grid}>
           {projects.map((project) => (
-            <a key={project.id} className={styles.card} href={`#${project.id}`}>
+            <a key={project.id} className={styles.card} href={project.id === "project-nira" ? "/work/project-nira" : `#${project.id}`}>
               <p className={styles.eyebrow}>{project.topic}</p>
               <h3>{project.title}</h3>
               <p className={styles.secondary}>{project.question}</p>
