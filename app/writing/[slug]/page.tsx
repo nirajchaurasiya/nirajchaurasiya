@@ -1,3 +1,4 @@
+import WritingFocusToggle from "../WritingFocusToggle";
 import type {
   Metadata,
 } from "next";
@@ -211,6 +212,7 @@ export default async function WritingDetailPage({
 
   return (
     <main className={`${styles.reader} cms-writing-detail`}>
+      <WritingFocusToggle />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
