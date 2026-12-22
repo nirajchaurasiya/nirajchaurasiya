@@ -173,27 +173,20 @@ export default async function BooksPage() {
   };
 
   return (
-    <div className={styles.index}>
+    <main className="cms-collection-landing">
       <WritingFocusToggle />
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData).replace(/</g, "\\u003c")}} />
-      <section className="books-hero" aria-labelledby="books-page-title">
-        <div className="books-hero__symbol" aria-hidden="true">
-          <BookOpenText size={24} strokeWidth={1.7} />
+      <header className="cms-collection-landing__hero" aria-labelledby="books-page-title">
+        <div>
+          <span>{pageContent.hero.eyebrow || "Books · Ideas · Intellectual Conversations"}</span>
+          <h1 id="books-page-title" style={{fontSize:"clamp(2.75rem, 8.5vw, 9rem)",overflowWrap:"anywhere"}}>{pageEntry.title}</h1>
+          <p className="cms-collection-landing__summary">{heroLead}</p>
+          {heroDescription && <p className="cms-collection-landing__description">{heroDescription}</p>}
         </div>
-
-        <p className="books-eyebrow">
-          {pageContent.hero.eyebrow ||
-            "Books · Ideas · Intellectual Conversations"}
-        </p>
-
-        <h1 id="books-page-title">{pageEntry.title}</h1>
-
-        <p className="books-hero__lead">{heroLead}</p>
-
-        {heroDescription && (
-          <p className="books-hero__description">{heroDescription}</p>
-        )}
-
+        <BookOpenText size={28} strokeWidth={1.4} aria-hidden="true" />
+      </header>
+      <div className={styles.index} style={{width:"min(100%, 790px)",margin:0,padding:"16px 0 0"}}>
+        <div className="books-hero">
         <blockquote className="books-hero__quote">
           <Quote size={18} strokeWidth={1.7} aria-hidden="true" />
 
@@ -202,7 +195,7 @@ export default async function BooksPage() {
             interfere with my own.
           </p>
         </blockquote>
-      </section>
+        </div>
 
       <section
         className="books-section books-section--current"
@@ -382,6 +375,7 @@ export default async function BooksPage() {
           </p>
         </div>
       </section>
-    </div>
+      </div>
+    </main>
   );
 }
