@@ -159,7 +159,7 @@ export default async function WritingDetailPage({
 
   const wordCount = [content.hero.description, ...content.sections.flatMap(s => [s.heading, s.body, ...s.points])].join(" ").trim().split(/\s+/).filter(Boolean).length;
   const readingTime = readDetailString(content.details, "readingTime")
-    || (wordCount ? `${Math.max(1, Math.ceil(wordCount / 220))} min read` : "");
+    || (wordCount ? `${Math.max(1, Math.ceil(wordCount / 150))} min read` : "");
 
   const centralQuestion =
     readDetailString(
@@ -505,3 +505,4 @@ export default async function WritingDetailPage({
     </main>
   );
 }
+
