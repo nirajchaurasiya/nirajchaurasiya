@@ -36,7 +36,18 @@ export default function CmsStandalonePage({
 }) {
   const content = parseCmsContent(entry.data);
 
-  const lastUpdated = readDetailString(content.details, "lastUpdated");
+  const publishedDate = entry.slug === "about" && entry.publishedAt
+    ? new Date(entry.publishedAt)
+    : null;
+
+  const lastUpdated = publishedDate && !Number.isNaN(publishedDate.getTime())
+    ? publishedDate.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "America/Chicago",
+      })
+    : formatDate(readDetailString(content.details, "lastUpdated"));
 
   const location = readDetailString(content.details, "location");
 
@@ -61,7 +72,7 @@ export default function CmsStandalonePage({
               {lastUpdated && (
                 <span>
                   <CalendarDays size={15} />
-                  Updated {formatDate(lastUpdated)}
+                  Updated {lastUpdated}
                 </span>
               )}
 
