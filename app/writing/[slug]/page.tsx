@@ -1,3 +1,5 @@
+import WritingBlocksView from "../WritingBlocksView";
+import { readWritingBlocks, legacyToWritingBlocks } from "../writingBlocks";
 import WritingFocusToggle from "../WritingFocusToggle";
 import type {
   Metadata,
@@ -27,6 +29,7 @@ import {
 } from "@/lib/cms/content-data";
 
 type WritingPageProps = {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
   params: Promise<{
     slug: string;
   }>;
@@ -120,6 +123,7 @@ export async function generateMetadata({
 
 export default async function WritingDetailPage({
   params,
+  searchParams,
 }: WritingPageProps) {
   const { slug } =
     await params;
@@ -138,6 +142,14 @@ export default async function WritingDetailPage({
     parseCmsContent(
       entry.data,
     );
+
+  const storedWritingBlocks = readWritingBlocks(content.details.writingBlocks);
+  // Preview the ordered renderer against existing published text without
+  // changing that content, and never activate this switch in production.
+  const showBlockPreview = process.env.VERCEL_ENV === "preview" && (await searchParams)?.blockPreview === "1";
+  const writingBlocks = storedWritingBlocks ?? (showBlockPreview
+    ? legacyToWritingBlocks(content.hero.description, readDetailString(content.details, "centralQuestion"), content.sections)
+    : null);
 
   const category =
     readDetailString(
@@ -294,14 +306,14 @@ export default async function WritingDetailPage({
             </div>
           </div>
 
-          {content.hero.description && (
+          {writingBlocks === null && content.hero.description && (
             <p className="cms-writing-detail__opening">
               {content.hero.description}
             </p>
           )}
         </header>
 
-        {centralQuestion && (
+        {writingBlocks === null && centralQuestion && (
           <aside className="cms-writing-question">
             <span>
               Central question
@@ -314,7 +326,7 @@ export default async function WritingDetailPage({
         )}
 
         <div className="cms-writing-body">
-          {content.sections.map(
+          {writingBlocks !== null ? <WritingBlocksView blocks={writingBlocks} /> : content.sections.map(
             (section) => (
               <section
                 id={section.id}
