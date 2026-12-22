@@ -5,10 +5,14 @@ function normalizeSiteUrl(value: string) {
     ? trimmed
     : `https://${trimmed}`;
 
-  return withProtocol.replace(/\/+$/, "");
+  const normalized = withProtocol.replace(/\/+$/, "");
+  // The bare production domain redirects to www; preserve custom environments.
+  return /^https?:\/\/nirajchaurasiya\.com$/i.test(normalized)
+    ? "https://www.nirajchaurasiya.com"
+    : normalized;
 }
 
-const configuredSiteUrl = process.env.SITE_URL ?? "https://nirajchaurasiya.com";
+const configuredSiteUrl = process.env.SITE_URL ?? "https://www.nirajchaurasiya.com";
 
 export const siteConfig = {
   name: "Niraj Chaurasiya",
@@ -31,14 +35,6 @@ export function absoluteUrl(path = "/") {
   }
 
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-
-  // The Lab canonical and sitemap must use its final production URL.
-  if (
-    normalizedPath === "/work/mind-and-machine-lab" &&
-    siteConfig.url === "https://nirajchaurasiya.com"
-  ) {
-    return `https://www.nirajchaurasiya.com${normalizedPath}`;
-  }
 
   return `${siteConfig.url}${normalizedPath}`;
 }
