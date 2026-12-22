@@ -54,7 +54,17 @@ export default async function MindAndMachineLabPage() {
 
       <header className={styles.hero}>
         <div>
-          <p className={styles.eyebrow}>Research lab</p>
+          <div className={styles.labIdentity}>
+            <Image
+              src="/images/work/mind-machine-lab-emblem.webp"
+              width={682}
+              height={682}
+              alt="Mind and Machine Lab emblem showing a human brain connected to an artificial mind"
+              className={styles.emblem}
+              sizes="(max-width: 760px) 80px, 108px"
+            />
+            <p className={styles.eyebrow}>Research lab</p>
+          </div>
           <h1>Mind &amp; Machine Lab</h1>
           <p className={styles.mission}>{labMission}</p>
           <p className={styles.secondary}>
