@@ -37,6 +37,15 @@ async function getHomepageEntries(
   return [...featured, ...fallback].slice(0, limit);
 }
 
+async function getHomepageSystems(): Promise<CmsContentEntry[]> {
+  const slugs = ["project-agency", "project-nira", "techshortsapp"];
+  const projects = await Promise.all(
+    slugs.map((slug) => getPublishedEntry("PROJECT", slug)),
+  );
+
+  return projects.filter((project): project is CmsContentEntry => project !== null);
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const entry = await getPublishedEntry("PAGE", "home");
 
@@ -52,7 +61,7 @@ export default async function HomePage() {
     await Promise.all([
       getPublishedEntry("PAGE", "home"),
 
-      getHomepageEntries("PROJECT", 3),
+      getHomepageSystems(),
 
       getHomepageEntries("RESEARCH", 3),
 
