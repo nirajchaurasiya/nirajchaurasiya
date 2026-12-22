@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { getPublishedEntry } from "@/lib/cms/client";
+
 import { labMission } from "@/app/work/mind-and-machine-lab/LabFeature";
 
 import { ArrowRight, ArrowUpRight, CircleDot } from "lucide-react";
@@ -115,7 +117,7 @@ function CollectionSection({
   );
 }
 
-export default function CmsHomePage({
+export default async function CmsHomePage({
   entry,
   systems,
   research,
@@ -125,6 +127,7 @@ export default function CmsHomePage({
   nowEntry,
 }: CmsHomePageProps) {
   const content = parseCmsContent(entry.data);
+  const emergence = await getPublishedEntry("PROJECT", "project-emergence");
 
   const heroTitle =
     readDetailString(content.details, "heroTitle") || entry.title;
@@ -233,7 +236,7 @@ export default function CmsHomePage({
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </header>
-        <div className="cms-home-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 20rem), 1fr))" }}>
+        <div className="cms-home-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 16rem), 1fr))" }}>
           <Link href="/work/project-nira" className="cms-home-card">
             <header>
               <span>Memory &amp; retrieval</span>
@@ -254,6 +257,12 @@ export default function CmsHomePage({
               <p>If AI suggests a path I hadn’t considered and I choose it, what makes the decision mine?</p>
             </div>
           </Link>
+          {emergence && (
+            <Link href="/work/project-emergence" className="cms-home-card">
+              <header><span>Perception &amp; neural mechanisms</span><ArrowUpRight size={16} aria-hidden="true" /></header>
+              <div><h3>Project Emergence</h3><p>How do biological systems transform sensory information into perception and action?</p></div>
+            </Link>
+          )}
         </div>
       </section>
 
