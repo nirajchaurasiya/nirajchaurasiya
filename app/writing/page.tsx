@@ -1,4 +1,5 @@
 import WritingFocusToggle from "./WritingFocusToggle";
+import { PenLine } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,14 +37,18 @@ export default async function WritingPage() {
     (Date.parse(b.publishedAt ?? "") || 0) - (Date.parse(a.publishedAt ?? "") || 0)
   );
   return (
-    <main className={styles.index}>
+    <main className="cms-collection-landing">
       <WritingFocusToggle />
-      <header className={styles.masthead}>
-        <span className={styles.kicker}>{page.hero.eyebrow || "Essays & reflections"}</span>
-        <h1>{pageEntry.title}</h1>
-        <p>{pageEntry.summary}</p>
-        {page.hero.description && page.hero.description !== pageEntry.summary && <p className={styles.description}>{page.hero.description}</p>}
+      <header className="cms-collection-landing__hero">
+        <div>
+          <span>{page.hero.eyebrow || "Essays & reflections"}</span>
+          <h1>{pageEntry.title}</h1>
+          <p className="cms-collection-landing__summary">{pageEntry.summary}</p>
+          {page.hero.description && page.hero.description !== pageEntry.summary && <p className="cms-collection-landing__description">{page.hero.description}</p>}
+        </div>
+        <PenLine size={28} strokeWidth={1.4} aria-hidden="true" />
       </header>
+      <div className={styles.index} style={{width:"min(100%, 790px)",margin:0,padding:"16px 0 0"}}>
       <div className={styles.feedHeader}><h2>All writing</h2><span>{entries.length} {entries.length === 1 ? "article" : "articles"}</span></div>
       <section aria-label="Published writing">
         {entries.map(entry => {
@@ -72,6 +77,7 @@ export default async function WritingPage() {
         {entries.length === 0 && <p className={styles.empty}>No published articles yet.</p>}
       </section>
       {page.sections.length > 0 && <aside className={styles.introduction}>{page.sections.map(s => <section key={s.id} id={s.id}>{s.heading && <h2>{s.heading}</h2>}{s.body && <p>{s.body}</p>}{s.points.length > 0 && <ul>{s.points.map((point,i) => <li key={i}>{point}</li>)}</ul>}</section>)}</aside>}
+      </div>
     </main>
   );
 }
