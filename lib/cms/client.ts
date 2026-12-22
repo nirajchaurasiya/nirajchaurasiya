@@ -9,6 +9,28 @@ import {
 
 const CMS_CONTENT_TAG = "cms-content";
 
+// Public-safe review fixture for a separate, unpublished CMS draft. Preview only.
+const emergencePreview: CmsContentEntry = {
+  id: "preview-project-emergence", type: "PROJECT", slug: "project-emergence", title: "Project Emergence",
+  summary: "Investigating biological intelligence, from sensory information to perception and action.",
+  publicPath: "/work/project-emergence", featured: true, version: 0, publishedAt: null, updatedAt: "2026-12-22T00:00:00Z", relationships: [],
+  data: {
+    hero: { eyebrow: "Preview · Biological intelligence", description: "An ongoing educational investigation of biological intelligence. An interactive psychology unessay is the first case, not the limit of the project." },
+    details: { status: "Exploring", stage: "v0.1 educational prototype", centralQuestion: "How do biological systems transform sensory information into perception and action?", repositoryUrl: "https://github.com/nirajchaurasiya/Project_Emergence_v0.1_Cinematic_Final", liveUrl: "https://projectemergencev1.vercel.app/" },
+    sections: [
+      {id: "scope", heading: "What I am investigating", body: "How do biological systems turn sensory information into meaningful perception, memory, decisions, and action?"},
+      {id: "sensory", heading: "Experiment 01 — The snake encounter", body: "Follow a hypothetical visual encounter through the eye, retina, and neural activity, using simplified illustrations."},
+      {id: "action", heading: "From signals to action", body: "Explore perception, memory, threat evaluation, decisions and motor control. These processes interact and do not follow a universally fixed sequence."},
+      {id: "limits", heading: "What the prototype represents", body: "This is an educational exploration, not measured neural activity or a human-subjects experiment. Diagrams and sequences are simplified."},
+      {id: "next", heading: "What I am investigating next", body: "Explore further cases, separating established mechanisms from open questions about biological intelligence."}
+    ], tags: ["Psychology", "Biological intelligence", "Perception", "Neural systems"]
+  }
+};
+function getEmergencePreview(type?: CmsContentType) {
+  return process.env.VERCEL_ENV === "preview" && (!type || type === "PROJECT") ? emergencePreview : null;
+}
+
+
 function getCmsConfiguration() {
   const apiUrl =
     process.env.CMS_CONTENT_API_URL?.trim();
@@ -184,7 +206,8 @@ export async function getPublishedContent(
       type,
     });
 
-  return response.entries;
+  const preview = getEmergencePreview(type);
+  return preview && !response.entries.some((entry) => entry.type === "PROJECT" && entry.slug === preview.slug) ? [...response.entries, preview] : response.entries;
 }
 
 export async function getPublishedEntry(
@@ -205,7 +228,7 @@ export async function getPublishedEntry(
       (entry) =>
         entry.type === type &&
         entry.slug === normalizedSlug,
-    ) ?? null
+    ) ?? (normalizedSlug === "project-emergence" ? getEmergencePreview(type) : null)
   );
 }
 
