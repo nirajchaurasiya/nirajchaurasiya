@@ -244,7 +244,7 @@ export default function CmsHomePage({
               <p>Can an assistant find the right memory when the question uses different words?</p>
             </div>
           </Link>
-          <Link href="/work/mind-and-machine-lab#project-agency" className="cms-home-card">
+          <Link href="/work/project-agency" className="cms-home-card">
             <header>
               <span>Decisions &amp; authorship</span>
               <ArrowUpRight size={16} aria-hidden="true" />
