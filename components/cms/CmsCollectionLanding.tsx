@@ -22,6 +22,7 @@ function formatDate(value: string | null) {
     month: "long",
     day: "numeric",
     year: "numeric",
+    timeZone: "America/Chicago",
   });
 }
 
@@ -107,7 +108,9 @@ export default function CmsCollectionLanding({
 
           <strong>
             {sortedEntries.length}{" "}
-            {sortedEntries.length === 1 ? itemName : `${itemName}s`}
+            {sortedEntries.length === 1
+              ? itemName
+              : itemName === "Archive entry" ? "Archive entries" : `${itemName}s`}
           </strong>
         </header>
 

@@ -279,6 +279,7 @@ function formatDate(value: string | null) {
     month: "long",
     day: "numeric",
     year: "numeric",
+    timeZone: "America/Chicago",
   });
 }
 
@@ -314,6 +315,15 @@ export default function CmsKnowledgeEntry({
   const content = parseCmsContent(entry.data);
 
   const question = readDetailString(content.details, configuration.questionKey);
+  // The legacy TalkUI research draft stores its prototype URL as a dedicated
+  // body line. Read the URL from CMS instead of inventing a second source.
+  const prototypeSection = entry.type === "RESEARCH" &&
+    entry.slug === "talkui-contextual-interface-dialogue"
+    ? content.sections.find((section) => section.heading === "The v0.1 prototype")
+    : undefined;
+  const prototypeLine = prototypeSection?.body.match(/^Prototype:[ \t]*(https:\/\/[^\s]+)[ \t]*$/m);
+  const prototypeUrl = readSafeExternalUrl(prototypeLine?.[1] ?? "");
+
 
   const visibleFields = configuration.fields
     .map((field) => ({
@@ -344,6 +354,10 @@ export default function CmsKnowledgeEntry({
         url: string;
       } => Boolean(link.url),
     );
+
+  if (prototypeUrl) {
+    visibleLinks.push({ key: "prototype", label: "Open prototype", url: prototypeUrl });
+  }
 
   const publishedDate = formatDate(entry.publishedAt);
 
@@ -441,7 +455,11 @@ export default function CmsKnowledgeEntry({
                   {section.heading && <h2>{section.heading}</h2>}
                 </header>
 
-                {section.body && <p>{section.body}</p>}
+                {section.body && (
+                  <p>{section === prototypeSection && prototypeUrl && prototypeLine
+                    ? section.body.replace(prototypeLine[0], "").trim()
+                    : section.body}</p>
+                )}
 
                 {section.points.length > 0 && (
                   <ul>
