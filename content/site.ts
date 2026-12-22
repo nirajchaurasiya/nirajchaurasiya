@@ -1,3 +1,5 @@
+import { siteConfig as canonicalSiteConfig } from "@/lib/site-config";
+
 export const siteConfig = {
   name: "Niraj Chaurasiya",
   shortName: "NC",
@@ -9,8 +11,7 @@ export const siteConfig = {
     "Mechanical engineering student, researcher, and builder exploring engineering, software, learning, and systems under uncertainty.",
 
   url:
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-    "https://nirajchaurasiya.com",
+    canonicalSiteConfig.url,
 
   tagline: "Building systems under uncertainty",
 
