@@ -32,5 +32,13 @@ export function absoluteUrl(path = "/") {
 
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
 
+  // The Lab canonical and sitemap must use its final production URL.
+  if (
+    normalizedPath === "/work/mind-and-machine-lab" &&
+    siteConfig.url === "https://nirajchaurasiya.com"
+  ) {
+    return `https://www.nirajchaurasiya.com${normalizedPath}`;
+  }
+
   return `${siteConfig.url}${normalizedPath}`;
 }
