@@ -18,7 +18,7 @@ function minutes(content: ReturnType<typeof parseCmsContent>) {
   const declared = readDetailString(content.details, "readingTime");
   if (declared) return declared;
   const words = [content.hero.description, ...content.sections.flatMap(s => [s.heading, s.body, ...s.points])].join(" ").trim().split(/\s+/).filter(Boolean).length;
-  return words ? `${Math.max(1, Math.ceil(words / 150))} min read` : "";
+  return words ? `${Math.max(1, Math.ceil(words / 160))} min read` : "";
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -81,4 +81,3 @@ export default async function WritingPage() {
     </main>
   );
 }
-
