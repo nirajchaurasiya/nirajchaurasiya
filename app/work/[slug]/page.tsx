@@ -19,6 +19,10 @@ export async function generateMetadata({
 
   const entry = await getPublishedEntry("PROJECT", slug);
 
+  if (entry?.id === "preview-project-emergence") {
+    return { ...createCmsMetadata(entry), robots: { index: false, follow: false } };
+  }
+
   return entry
     ? createCmsMetadata(entry)
     : {

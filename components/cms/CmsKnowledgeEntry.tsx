@@ -356,7 +356,7 @@ export default function CmsKnowledgeEntry({
           {configuration.backLabel}
         </Link>
 
-        <span>Public snapshot v{entry.version}</span>
+        <span>{entry.id === "preview-project-emergence" ? "Unpublished preview" : `Public snapshot v${entry.version}`}</span>
       </div>
 
       <article>

@@ -181,6 +181,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     for (const entry of entries) {
+      if (entry.id === "preview-project-emergence") continue;
       const path = getEntryPath(entry);
 
       if (!path) {
