@@ -75,10 +75,10 @@ export default async function MindAndMachineLabPage() {
         <figure className={styles.cover}>
           <Image
             unoptimized
-            src="/images/work/mind-and-machine-lab.webp"
-            width={1440}
-            height={960}
-            alt="Lab notebook with linked memories on the left and branching decisions on the right."
+            src={emergence ? "/images/work/emergence-lab-cover.webp" : "/images/work/mind-and-machine-lab.webp"}
+            width={1536}
+            height={1024}
+            alt={emergence ? "Mind and Machine Lab diagram: Project Nira memory cards, Project Agency decision paths, and Project Emergence eye and neural connections." : "Lab notebook with linked memories on the left and branching decisions on the right."}
           />
         </figure>
       </header>
