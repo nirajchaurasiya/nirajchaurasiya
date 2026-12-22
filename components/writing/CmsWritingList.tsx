@@ -29,6 +29,7 @@ function formatPublishedDate(
       month: "long",
       day: "numeric",
       year: "numeric",
+      timeZone: "America/Chicago",
     },
   );
 }
