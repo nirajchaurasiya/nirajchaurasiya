@@ -16,6 +16,7 @@ export type ParsedCmsBook = {
   entry: CmsContentEntry;
 
   author: string;
+  coverUrl: string;
   status: string;
 
   startedAt: string;
@@ -98,6 +99,7 @@ export function parseCmsBook(entry: CmsContentEntry): ParsedCmsBook {
     entry,
 
     author: readDetailString(details, "author") || "Author unavailable",
+    coverUrl: readDetailString(details, "coverUrl"),
 
     status: readDetailString(details, "status") || "In conversation",
 

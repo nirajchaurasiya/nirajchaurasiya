@@ -1,10 +1,13 @@
+/* eslint-disable @next/next/no-img-element */
+import WritingFocusToggle from "../writing/WritingFocusToggle";
+import { writingBlockUrl } from "../writing/writingBlocks";
+import styles from "./books.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowRight,
   BookOpenText,
-  Clock3,
   MessageCircleMore,
   Network,
   Quote,
@@ -39,56 +42,19 @@ function BookConversationCard({ book }: { book: ParsedCmsBook }) {
     .slice(0, 4);
 
   return (
-    <article className="book-conversation-card">
-      <div className="book-conversation-card__header">
-        <span className="book-conversation-card__status">
-          <Clock3 size={14} strokeWidth={1.8} aria-hidden="true" />
-
-          {book.status}
-        </span>
-
-        <BookOpenText
-          className="book-conversation-card__icon"
-          size={19}
-          strokeWidth={1.7}
-          aria-hidden="true"
-        />
+    <article className={styles.bookRow}>
+      <div className={styles.bookRowText}>
+        <div className={styles.meta}><span>{book.author}</span><span aria-hidden="true">·</span><span>{book.status}</span></div>
+        <Link href={getCmsEntryHref(book.entry)} className={styles.bookLink}>
+          <h3>{book.entry.title}</h3>
+          <p>{book.centralQuestion}</p>
+        </Link>
+        <p className={styles.reflection}>{book.currentReflection}</p>
+        {connectionNames.length > 0 && <div className={styles.connections}>{connectionNames.map(name => <span key={name}>{name}</span>)}</div>}
+        <Link href={getCmsEntryHref(book.entry)} className={styles.rowAction}>Open conversation <ArrowRight size={15} aria-hidden="true" /></Link>
       </div>
-
-      <div className="book-conversation-card__identity">
-        <p>{book.author}</p>
-        <h3>{book.entry.title}</h3>
-      </div>
-
-      <div className="book-conversation-card__question">
-        <span>Question entering the conversation</span>
-
-        <p>{book.centralQuestion}</p>
-      </div>
-
-      <p className="book-conversation-card__reflection">
-        {book.currentReflection}
-      </p>
-
-      {connectionNames.length > 0 && (
-        <div
-          className="book-conversation-card__connections"
-          aria-label={`Ideas connected to ${book.entry.title}`}
-        >
-          {connectionNames.map((connection) => (
-            <span key={connection}>{connection}</span>
-          ))}
-        </div>
-      )}
-
-      <Link
-        href={getCmsEntryHref(book.entry)}
-        className="book-conversation-card__link"
-        aria-label={`Open the conversation about ${book.entry.title}`}
-      >
-        Open conversation
-        <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
-      </Link>
+      {writingBlockUrl(book.coverUrl, true) ? <img className={styles.cover} src={writingBlockUrl(book.coverUrl, true)!} alt={`Cover of ${book.entry.title}`} loading="lazy" referrerPolicy="no-referrer" />
+        : <div className={styles.coverPlaceholder} aria-hidden="true"><BookOpenText size={30} strokeWidth={1.3}/></div>}
     </article>
   );
 }
@@ -207,7 +173,9 @@ export default async function BooksPage() {
   };
 
   return (
-    <div className="books-page">
+    <div className={styles.index}>
+      <WritingFocusToggle />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData).replace(/</g, "\\u003c")}} />
       <section className="books-hero" aria-labelledby="books-page-title">
         <div className="books-hero__symbol" aria-hidden="true">
           <BookOpenText size={24} strokeWidth={1.7} />
@@ -256,7 +224,7 @@ export default async function BooksPage() {
         </header>
 
         {activeBooks.length > 0 ? (
-          <div className="book-conversation-grid">
+          <div className={styles.feed}>
             {activeBooks.map((book) => (
               <BookConversationCard book={book} key={book.entry.id} />
             ))}
@@ -274,6 +242,29 @@ export default async function BooksPage() {
           </div>
         )}
       </section>
+
+      {archivedBooks.length > 0 && (
+        <section className="books-section">
+          <header className="books-section__header">
+            <div>
+              <p className="books-section__eyebrow">Preserved conversations</p>
+
+              <h2>Completed and paused</h2>
+            </div>
+
+            <span className="books-section__count">
+              {archivedBooks.length}{" "}
+              {archivedBooks.length === 1 ? "conversation" : "conversations"}
+            </span>
+          </header>
+
+          <div className={styles.feed}>
+            {archivedBooks.map((book) => (
+              <BookConversationCard book={book} key={book.entry.id} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {principlesSection && (
         <section
@@ -371,28 +362,6 @@ export default async function BooksPage() {
         </section>
       )}
 
-      {archivedBooks.length > 0 && (
-        <section className="books-section">
-          <header className="books-section__header">
-            <div>
-              <p className="books-section__eyebrow">Preserved conversations</p>
-
-              <h2>Completed and paused</h2>
-            </div>
-
-            <span className="books-section__count">
-              {archivedBooks.length}{" "}
-              {archivedBooks.length === 1 ? "conversation" : "conversations"}
-            </span>
-          </header>
-
-          <div className="book-conversation-grid">
-            {archivedBooks.map((book) => (
-              <BookConversationCard book={book} key={book.entry.id} />
-            ))}
-          </div>
-        </section>
-      )}
 
       <section className="books-closing">
         <div className="books-closing__icon" aria-hidden="true">
