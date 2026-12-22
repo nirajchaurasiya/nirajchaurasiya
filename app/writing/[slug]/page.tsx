@@ -11,6 +11,7 @@ import {
   Tag,
 } from "lucide-react";
 import Link from "next/link";
+import styles from "../writing.module.css";
 import {
   notFound,
 } from "next/navigation";
@@ -36,15 +37,15 @@ function formatDate(
   if (!value) {
     return null;
   }
-
-  return new Date(
-    value,
-  ).toLocaleDateString(
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString(
     "en-US",
     {
       month: "long",
       day: "numeric",
       year: "numeric",
+      timeZone: "America/Chicago",
     },
   );
 }
@@ -143,11 +144,9 @@ export default async function WritingDetailPage({
       "category",
     ) || "Writing";
 
-  const readingTime =
-    readDetailString(
-      content.details,
-      "readingTime",
-    );
+  const wordCount = [content.hero.description, ...content.sections.flatMap(s => [s.heading, s.body, ...s.points])].join(" ").trim().split(/\s+/).filter(Boolean).length;
+  const readingTime = readDetailString(content.details, "readingTime")
+    || (wordCount ? `${Math.max(1, Math.ceil(wordCount / 220))} min read` : "");
 
   const centralQuestion =
     readDetailString(
@@ -211,7 +210,7 @@ export default async function WritingDetailPage({
   };
 
   return (
-    <main className="cms-writing-detail">
+    <main className={`${styles.reader} cms-writing-detail`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -259,7 +258,11 @@ export default async function WritingDetailPage({
             {entry.summary}
           </p>
 
-          <div className="cms-writing-detail__metadata">
+          <div className={styles.byline}>
+            <span className={styles.avatar} aria-hidden="true">NC</span>
+            <div>
+              <strong>Niraj Kumar Chaurasiya</strong>
+              <div className="cms-writing-detail__metadata">
             {publishedDate && (
               <span>
                 <CalendarDays
@@ -286,6 +289,9 @@ export default async function WritingDetailPage({
             </span>
           </div>
 
+            </div>
+          </div>
+
           {content.hero.description && (
             <p className="cms-writing-detail__opening">
               {content.hero.description}
@@ -307,30 +313,14 @@ export default async function WritingDetailPage({
 
         <div className="cms-writing-body">
           {content.sections.map(
-            (
-              section,
-              index,
-            ) => (
+            (section) => (
               <section
                 id={section.id}
                 key={section.id}
               >
-                <header>
-                  <span>
-                    {String(
-                      index + 1,
-                    ).padStart(
-                      2,
-                      "0",
-                    )}
-                  </span>
-
-                  {section.heading && (
-                    <h2>
-                      {section.heading}
-                    </h2>
-                  )}
-                </header>
+                {section.heading && (
+                  <header><h2>{section.heading}</h2></header>
+                )}
 
                 {section.body && (
                   <p>
