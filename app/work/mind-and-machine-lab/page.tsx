@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { absoluteUrl } from "@/lib/site-config";
+import { getPublishedEntry } from "@/lib/cms/client";
 
 import { labMission } from "./LabFeature";
 import styles from "./lab.module.css";
@@ -30,9 +31,19 @@ const projects = [
     opening: "I’m exploring what makes a decision my own when a tool helps shape the options. Receiving advice, choosing a direction, and delegating the work can be three different things.",
     next: "Giving direction is one possible way to understand authorship. I’m still testing where that account holds and where it falls short.",
   },
+  {
+    id: "project-emergence",
+    title: "Project Emergence",
+    topic: "Perception & neural mechanisms",
+    question: "How do biological systems transform sensory information into perception and action?",
+    opening: "Project Emergence explores the formation of biological intelligence. Its first educational investigation follows a hypothetical snake encounter from visual input to perception and action.",
+    next: "What do established neural mechanisms explain, and what remains open about meaningful behavior?",
+  },
 ] as const;
 
-export default function MindAndMachineLabPage() {
+export default async function MindAndMachineLabPage() {
+  const emergence = await getPublishedEntry("PROJECT", "project-emergence");
+  const visibleProjects = projects.filter((project) => project.id !== "project-emergence" || emergence);
   return (
     <article className={styles.page}>
       <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
@@ -74,8 +85,8 @@ export default function MindAndMachineLabPage() {
 
       <section className={styles.projects} aria-labelledby="lab-projects">
         <h2 id="lab-projects">Projects in the lab</h2>
-        <div className={styles.grid}>
-          {projects.map((project) => (
+        <div className={styles.grid} style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 16rem), 1fr))" }}>
+          {visibleProjects.map((project) => (
             <Link key={project.id} className={styles.card} href={`/work/${project.id}`}>
               <p className={styles.eyebrow}>{project.topic}</p>
               <h3>{project.title}</h3>
@@ -86,7 +97,7 @@ export default function MindAndMachineLabPage() {
         </div>
       </section>
 
-      {projects.map((project) => (
+      {visibleProjects.map((project) => (
         <section
           key={project.id}
           id={project.id}
