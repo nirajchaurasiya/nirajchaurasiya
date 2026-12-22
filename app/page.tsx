@@ -38,7 +38,7 @@ async function getHomepageEntries(
 }
 
 async function getHomepageSystems(): Promise<CmsContentEntry[]> {
-  const slugs = ["project-agency", "project-nira", "techshortsapp"];
+  const slugs = ["techshortsapp", "techxeng"];
   const projects = await Promise.all(
     slugs.map((slug) => getPublishedEntry("PROJECT", slug)),
   );
