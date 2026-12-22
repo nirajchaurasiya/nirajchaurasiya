@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   Archive,
   BookOpenText,
+  BrainCircuit,
   BriefcaseBusiness,
   Clock3,
   FlaskConical,
@@ -31,6 +32,8 @@ type NavigationItem = {
   icon: LucideIcon;
 };
 
+const labPath = "/work/mind-and-machine-lab";
+
 const primaryNavigation: NavigationItem[] = [
   {
     label: "Home",
@@ -46,6 +49,11 @@ const primaryNavigation: NavigationItem[] = [
     label: "Research",
     href: "/research",
     icon: FlaskConical,
+  },
+  {
+    label: "Lab",
+    href: labPath,
+    icon: BrainCircuit,
   },
   {
     label: "Frameworks",
@@ -108,6 +116,10 @@ const mobilePrimaryNavigation: NavigationItem[] = [
 function isPathActive(pathname: string, href: string) {
   if (href === "/") {
     return pathname === "/";
+  }
+
+  if (href === "/work" && (pathname === labPath || pathname.startsWith(`${labPath}/`))) {
+    return false;
   }
 
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -194,8 +206,9 @@ export default function SiteNavigation() {
   }, [moreOpen]);
 
   /*
-   * Everything after Frameworks appears inside the mobile More menu:
+   * Everything after Lab appears inside the mobile More menu:
    *
+   * Frameworks
    * Writing
    * Books
    * About

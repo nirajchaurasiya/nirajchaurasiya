@@ -1,0 +1,103 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+
+import { labMission } from "./LabFeature";
+import styles from "./lab.module.css";
+
+export const metadata: Metadata = {
+  title: "Mind & Machine Lab",
+  description: labMission,
+  robots: { index: false, follow: false },
+};
+
+const projects = [
+  {
+    id: "project-nira",
+    title: "Project Nira",
+    topic: "Memory & retrieval",
+    question: "Can an assistant find the right memory when the question uses different words?",
+    opening: "I started by building a tool that could remind me of things. Running a language model locally made a different problem visible: generating an answer and retrieving a relevant memory are not the same job.",
+    next: "Can a new cue connect to an earlier conversation even when the two share no obvious keywords?",
+  },
+  {
+    id: "project-agency",
+    title: "Project Agency",
+    topic: "Decisions & authorship",
+    question: "If AI suggests a path I hadn’t considered and I choose it, what makes the decision mine?",
+    opening: "I’m exploring what makes a decision my own when a tool helps shape the options. Receiving advice, choosing a direction, and delegating the work can be three different things.",
+    next: "Giving direction is one possible way to understand authorship. I’m still testing where that account holds and where it falls short.",
+  },
+] as const;
+
+export default function MindAndMachineLabPage() {
+  return (
+    <article className={styles.page}>
+      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+        <Link href="/work">Work</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Mind &amp; Machine Lab</span>
+      </nav>
+
+      <header className={styles.hero}>
+        <div>
+          <p className={styles.eyebrow}>Research lab</p>
+          <h1>Mind &amp; Machine Lab</h1>
+          <p className={styles.mission}>{labMission}</p>
+          <p className={styles.secondary}>
+            How do intelligent systems, artificial or biological, form
+            intelligence under uncertainty?
+          </p>
+          <a
+            href="https://www.instagram.com/mindmachinelab/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Mind and Machine Lab on Instagram (opens in a new tab)"
+            className={styles.action}
+            style={{ display: "inline-block", marginTop: "0.65rem" }}
+          >
+            Instagram · @mindmachinelab
+          </a>
+        </div>
+        <figure className={styles.cover}>
+          <Image
+            unoptimized
+            src="/images/work/mind-and-machine-lab.webp"
+            width={1440}
+            height={960}
+            alt="Lab notebook with linked memories on the left and branching decisions on the right."
+          />
+        </figure>
+      </header>
+
+      <section className={styles.projects} aria-labelledby="lab-projects">
+        <h2 id="lab-projects">Projects in the lab</h2>
+        <div className={styles.grid}>
+          {projects.map((project) => (
+            <a key={project.id} className={styles.card} href={`/work/${project.id}`}>
+              <p className={styles.eyebrow}>{project.topic}</p>
+              <h3>{project.title}</h3>
+              <p className={styles.secondary}>{project.question}</p>
+              <span className={styles.action}>Explore {project.title}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {projects.map((project) => (
+        <section
+          key={project.id}
+          id={project.id}
+          aria-labelledby={`${project.id}-title`}
+          tabIndex={-1}
+          className={styles.detail}
+        >
+          <h2 id={`${project.id}-title`}>{project.title}</h2>
+          <p>{project.opening}</p>
+          <p>{project.next}</p>
+          <a href="#lab-projects" className={styles.action}>Back to projects</a>
+        </section>
+      ))}
+    </article>
+  );
+}

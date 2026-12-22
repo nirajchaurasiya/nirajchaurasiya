@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ArrowUpRight, Boxes } from "lucide-react";
 import Link from "next/link";
 
@@ -9,6 +10,7 @@ type CmsCollectionLandingProps = {
   pageEntry: CmsContentEntry;
   entries: CmsContentEntry[];
   itemName: string;
+  feature?: ReactNode;
 };
 
 function formatDate(value: string | null) {
@@ -27,6 +29,7 @@ export default function CmsCollectionLanding({
   pageEntry,
   entries,
   itemName,
+  feature,
 }: CmsCollectionLandingProps) {
   const pageContent = parseCmsContent(pageEntry.data);
 
@@ -91,6 +94,8 @@ export default function CmsCollectionLanding({
           ))}
         </section>
       )}
+
+      {feature}
 
       <section className="cms-collection-landing__collection">
         <header>

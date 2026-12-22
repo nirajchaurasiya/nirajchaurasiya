@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { labMission } from "@/app/work/mind-and-machine-lab/LabFeature";
+
 import { ArrowRight, ArrowUpRight, CircleDot } from "lucide-react";
 
 import { parseCmsContent, readDetailString } from "@/lib/cms/content-data";
@@ -218,6 +220,42 @@ export default function CmsHomePage({
           )}
         </section>
       )}
+
+      <section className="cms-home-section" id="mind-and-machine-lab" aria-labelledby="home-lab-heading">
+        <header className="cms-home-section__header">
+          <div>
+            <span>Research Lab</span>
+            <h2 id="home-lab-heading">Mind &amp; Machine Lab</h2>
+            <p>{labMission}</p>
+          </div>
+          <Link href="/work/mind-and-machine-lab" className="cms-home-section__link">
+            Explore the lab
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </header>
+        <div className="cms-home-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 20rem), 1fr))" }}>
+          <Link href="/work/project-nira" className="cms-home-card">
+            <header>
+              <span>Memory &amp; retrieval</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </header>
+            <div>
+              <h3>Project Nira</h3>
+              <p>Can an assistant find the right memory when the question uses different words?</p>
+            </div>
+          </Link>
+          <Link href="/work/project-agency" className="cms-home-card">
+            <header>
+              <span>Decisions &amp; authorship</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </header>
+            <div>
+              <h3>Project Agency</h3>
+              <p>If AI suggests a path I hadn’t considered and I choose it, what makes the decision mine?</p>
+            </div>
+          </Link>
+        </div>
+      </section>
 
       <CollectionSection
         section={findSection(content.sections, "systems")}
