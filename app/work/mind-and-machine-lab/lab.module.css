@@ -19,6 +19,21 @@
   align-items: center;
   gap: clamp(1.25rem, 3.8vw, 3.4rem);
 }
+.labIdentity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.emblem {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(80px, 9vw, 108px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
 .hero h1 {
   margin: .5rem 0 1.15rem;
   font-size: clamp(2.45rem, 5.7vw, 5.1rem);
