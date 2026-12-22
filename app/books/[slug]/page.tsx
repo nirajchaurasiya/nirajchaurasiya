@@ -1,3 +1,10 @@
+/* eslint-disable @next/next/no-img-element */
+import WritingFocusToggle from "../../writing/WritingFocusToggle";
+import WritingBlocksView from "../../writing/WritingBlocksView";
+import { readWritingBlocks, legacyToWritingBlocks, writingBlockUrl } from "../../writing/writingBlocks";
+import { parseCmsContent } from "@/lib/cms/content-data";
+import writingStyles from "../../writing/writing.module.css";
+import styles from "../books.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -85,6 +92,8 @@ export default async function BookConversationPage({ params }: PageProps) {
   }
 
   const book = parseCmsBook(entry);
+  const blocks = readWritingBlocks(parseCmsContent(entry.data).details.bookBlocks) ?? legacyToWritingBlocks("", "", book.sections);
+  const coverUrl = writingBlockUrl(book.coverUrl, true);
 
   const startedDate = formatDate(book.startedAt);
 
@@ -191,7 +200,9 @@ export default async function BookConversationPage({ params }: PageProps) {
   ];
 
   return (
-    <article className="book-detail-page">
+    <article className={`${styles.reader} ${writingStyles.reader}`}>
+      <WritingFocusToggle />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData).replace(/</g, "\\u003c")}} />
       <Link href="/books" className="book-detail-back">
         <ArrowLeft size={16} strokeWidth={1.8} aria-hidden="true" />
         Conversation Across Times
@@ -214,6 +225,7 @@ export default async function BookConversationPage({ params }: PageProps) {
           {book.eyebrow || `A conversation with ${book.author}`}
         </p>
 
+        {coverUrl && <img className={styles.detailCover} src={coverUrl} alt={`Cover of ${entry.title}`} referrerPolicy="no-referrer" />}
         <h1>{entry.title}</h1>
 
         <p className="book-detail-hero__question">{book.centralQuestion}</p>
@@ -268,35 +280,7 @@ export default async function BookConversationPage({ params }: PageProps) {
           </blockquote>
 
           <div className="book-detail-sections">
-            {book.sections.map((section, index) => (
-              <section className="book-detail-section" key={section.id}>
-                <span className="book-detail-section__number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <div>
-                  {section.heading && <h2>{section.heading}</h2>}
-
-                  {splitCmsParagraphs(section.body).map(
-                    (paragraph, paragraphIndex) => (
-                      <p key={`${section.id}-paragraph-${paragraphIndex}`}>
-                        {paragraph}
-                      </p>
-                    ),
-                  )}
-
-                  {section.points.length > 0 && (
-                    <ul>
-                      {section.points.map((point, pointIndex) => (
-                        <li key={`${section.id}-point-${pointIndex}`}>
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </section>
-            ))}
+            <WritingBlocksView blocks={blocks} />
           </div>
 
           {book.openQuestions.length > 0 && (
