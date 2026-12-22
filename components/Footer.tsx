@@ -43,7 +43,7 @@ const systemLinks: FooterLink[] = [
     href: "https://techxeng.com",
   },
   {
-    label: "GlobalBriz",
+    label: "GlobalBriz (archived)",
     href: "https://globalbriz.com",
   },
 ];
