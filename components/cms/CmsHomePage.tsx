@@ -104,7 +104,10 @@ function CollectionSection({
         </Link>
       </header>
 
-      <div className="cms-home-grid">
+      <div
+        className="cms-home-grid"
+        style={collectionLabel === "Systems" ? { gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 16rem), 1fr))" } : undefined}
+      >
         {entries.map((collectionEntry, index) => (
           <CollectionCard
             entry={collectionEntry}
