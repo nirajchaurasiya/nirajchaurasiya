@@ -100,7 +100,7 @@ export default function CmsCollectionLanding({
       <section className="cms-collection-landing__collection">
         <header>
           <div>
-            <span>Published knowledge</span>
+            <span>{entries.some((entry) => entry.id === "preview-project-emergence") ? "Published knowledge and review draft" : "Published knowledge"}</span>
 
             <h2>{pageEntry.title}</h2>
           </div>
