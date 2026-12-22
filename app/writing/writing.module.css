@@ -96,3 +96,12 @@
 .reader :global(.writing-blocks-view) img {display:block;width:auto;max-width:100%;height:auto;margin:auto;border-radius:4px;}
 .reader :global(.writing-blocks-view) figcaption {font-size:.85rem;line-height:1.6;text-align:center;color:var(--text-secondary);padding:8px;}
 .reader :global(.writing-block-link) a {text-decoration:underline;text-underline-offset:3px;}
+
+/* Align writing detail with the same left edge as the collection landing.
+   Keep the readable 720px measure; do not widen the text or change typography. */
+.reader:global(.cms-writing-detail) {
+  width: min(720px, calc(100% - 40px));
+  margin-inline-start: max(20px, calc((100% - 1180px) / 2));
+  margin-inline-end: auto;
+}
+
