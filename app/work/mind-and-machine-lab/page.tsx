@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { absoluteUrl } from "@/lib/site-config";
+
 import { labMission } from "./LabFeature";
 import styles from "./lab.module.css";
 
 export const metadata: Metadata = {
   title: "Mind & Machine Lab",
   description: labMission,
-  robots: { index: false, follow: false },
+  alternates: { canonical: absoluteUrl("/work/mind-and-machine-lab") },
 };
 
 const projects = [

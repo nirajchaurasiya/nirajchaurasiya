@@ -13,6 +13,7 @@ export const revalidate = 3600;
 const fallbackRoutes = [
   "/",
   "/work",
+  "/work/mind-and-machine-lab",
   "/research",
   "/frameworks",
   "/writing",
