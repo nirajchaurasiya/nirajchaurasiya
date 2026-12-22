@@ -38,13 +38,12 @@ async function getHomepageEntries(
 }
 
 async function getHomepageSystems(): Promise<CmsContentEntry[]> {
-  const projects = await getPublishedContent("PROJECT");
-  const bySlug = new Map(projects.map((project) => [project.slug, project]));
+  const slugs = ["project-agency", "project-nira", "techshortsapp"];
+  const projects = await Promise.all(
+    slugs.map((slug) => getPublishedEntry("PROJECT", slug)),
+  );
 
-  return ["project-agency", "project-nira", "techshortsapp"].flatMap((slug) => {
-    const project = bySlug.get(slug);
-    return project ? [project] : [];
-  });
+  return projects.filter((project): project is CmsContentEntry => project !== null);
 }
 
 export async function generateMetadata(): Promise<Metadata> {
