@@ -1,3 +1,6 @@
+import WritingBlocksView from "../WritingBlocksView";
+import { readWritingBlocks, legacyToWritingBlocks } from "../writingBlocks";
+import WritingFocusToggle from "../WritingFocusToggle";
 import type {
   Metadata,
 } from "next";
@@ -11,6 +14,7 @@ import {
   Tag,
 } from "lucide-react";
 import Link from "next/link";
+import styles from "../writing.module.css";
 import {
   notFound,
 } from "next/navigation";
@@ -25,6 +29,7 @@ import {
 } from "@/lib/cms/content-data";
 
 type WritingPageProps = {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
   params: Promise<{
     slug: string;
   }>;
@@ -36,15 +41,15 @@ function formatDate(
   if (!value) {
     return null;
   }
-
-  return new Date(
-    value,
-  ).toLocaleDateString(
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString(
     "en-US",
     {
       month: "long",
       day: "numeric",
       year: "numeric",
+      timeZone: "America/Chicago",
     },
   );
 }
@@ -118,6 +123,7 @@ export async function generateMetadata({
 
 export default async function WritingDetailPage({
   params,
+  searchParams,
 }: WritingPageProps) {
   const { slug } =
     await params;
@@ -137,17 +143,23 @@ export default async function WritingDetailPage({
       entry.data,
     );
 
+  const storedWritingBlocks = readWritingBlocks(content.details.writingBlocks);
+  // Preview the ordered renderer against existing published text without
+  // changing that content, and never activate this switch in production.
+  const showBlockPreview = process.env.VERCEL_ENV === "preview" && (await searchParams)?.blockPreview === "1";
+  const writingBlocks = storedWritingBlocks ?? (showBlockPreview
+    ? legacyToWritingBlocks(content.hero.description, readDetailString(content.details, "centralQuestion"), content.sections)
+    : null);
+
   const category =
     readDetailString(
       content.details,
       "category",
     ) || "Writing";
 
-  const readingTime =
-    readDetailString(
-      content.details,
-      "readingTime",
-    );
+  const wordCount = [content.hero.description, ...content.sections.flatMap(s => [s.heading, s.body, ...s.points])].join(" ").trim().split(/\s+/).filter(Boolean).length;
+  const readingTime = readDetailString(content.details, "readingTime")
+    || (wordCount ? `${Math.max(1, Math.ceil(wordCount / 220))} min read` : "");
 
   const centralQuestion =
     readDetailString(
@@ -211,7 +223,8 @@ export default async function WritingDetailPage({
   };
 
   return (
-    <main className="cms-writing-detail">
+    <main className={`${styles.reader} cms-writing-detail`}>
+      <WritingFocusToggle />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -259,7 +272,11 @@ export default async function WritingDetailPage({
             {entry.summary}
           </p>
 
-          <div className="cms-writing-detail__metadata">
+          <div className={styles.byline}>
+            <span className={styles.avatar} aria-hidden="true">NC</span>
+            <div>
+              <strong>Niraj Kumar Chaurasiya</strong>
+              <div className="cms-writing-detail__metadata">
             {publishedDate && (
               <span>
                 <CalendarDays
@@ -286,14 +303,17 @@ export default async function WritingDetailPage({
             </span>
           </div>
 
-          {content.hero.description && (
+            </div>
+          </div>
+
+          {writingBlocks === null && content.hero.description && (
             <p className="cms-writing-detail__opening">
               {content.hero.description}
             </p>
           )}
         </header>
 
-        {centralQuestion && (
+        {writingBlocks === null && centralQuestion && (
           <aside className="cms-writing-question">
             <span>
               Central question
@@ -306,31 +326,15 @@ export default async function WritingDetailPage({
         )}
 
         <div className="cms-writing-body">
-          {content.sections.map(
-            (
-              section,
-              index,
-            ) => (
+          {writingBlocks !== null ? <WritingBlocksView blocks={writingBlocks} /> : content.sections.map(
+            (section) => (
               <section
                 id={section.id}
                 key={section.id}
               >
-                <header>
-                  <span>
-                    {String(
-                      index + 1,
-                    ).padStart(
-                      2,
-                      "0",
-                    )}
-                  </span>
-
-                  {section.heading && (
-                    <h2>
-                      {section.heading}
-                    </h2>
-                  )}
-                </header>
+                {section.heading && (
+                  <header><h2>{section.heading}</h2></header>
+                )}
 
                 {section.body && (
                   <p>
