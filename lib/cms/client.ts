@@ -149,7 +149,7 @@ async function requestCmsContent({
       },
 
       next: {
-        revalidate: 60 * 60,
+        revalidate: process.env.VERCEL_ENV === "preview" && type === "PAGE" && slug === "about" ? 0 : 60 * 60,
 
         tags:
           createCmsTags(
