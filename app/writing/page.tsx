@@ -1,3 +1,4 @@
+import WritingFocusToggle from "./WritingFocusToggle";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,6 +37,7 @@ export default async function WritingPage() {
   );
   return (
     <main className={styles.index}>
+      <WritingFocusToggle />
       <header className={styles.masthead}>
         <span className={styles.kicker}>{page.hero.eyebrow || "Essays & reflections"}</span>
         <h1>{pageEntry.title}</h1>
